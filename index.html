@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Google Reviews Widget Generator</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+
+    <header>
+        <h1><i class="fa-brands fa-google"></i> Review Widget Generator</h1>
+        <p>Customize your settings, paste your CSV, and generate your embed code.</p>
+    </header>
+
+    <div class="container">
+        <aside class="controls">
+            <form id="widgetForm">
+                
+                <div class="control-group">
+                    <h3><i class="fa-solid fa-palette"></i> Appearance</h3>
+                    <label>Primary Color (Hex)</label>
+                    <div class="color-input-wrapper">
+                        <input type="color" id="primaryColor" value="#1300BB">
+                        <input type="text" id="primaryColorText" value="#1300BB" maxlength="7">
+                    </div>
+
+                    <label style="margin-top: 15px;">
+                        Heading Text (H2)
+                        <input type="text" id="headingText" value="Why We're the Region's Top-Rated Service Center:">
+                    </label>
+                </div>
+
+                <div class="control-group">
+                    <h3><i class="fa-solid fa-link"></i> Call to Action</h3>
+                    <label>
+                        Google Review Link
+                        <input type="url" id="ctaLink" placeholder="https://g.page/r/..." value="https://google.com">
+                    </label>
+                    <small>The URL where users will go when clicking "Leave Us a Review".</small>
+                </div>
+
+                <div class="control-group">
+                    <h3><i class="fa-solid fa-star"></i> Ratings & Metadata</h3>
+                    <div class="row">
+                        <label>
+                            Overall Rating
+                            <input type="number" id="overallRating" step="0.1" value="4.7">
+                        </label>
+                        <label>
+                            Total Reviews
+                            <input type="number" id="totalCount" value="70">
+                        </label>
+                    </div>
+                    <div class="row">
+                        <label>
+                            Min Star Rating
+                            <input type="number" id="minRating" value="4" min="1" max="5">
+                        </label>
+                    </div>
+                </div>
+
+                <div class="control-group">
+                    <h3><i class="fa-solid fa-database"></i> Data Source</h3>
+                    <label>
+                        Paste CSV Data Here
+                        <textarea id="csvInput" placeholder="Name,Rating,Date,Review,Response..."></textarea>
+                    </label>
+                    <small>Export your reviews to CSV and paste the raw text here.</small>
+                </div>
+
+                <div class="control-group">
+                    <h3><i class="fa-solid fa-filter"></i> Filters</h3>
+                    <label>
+                        Exclude Phrases (Comma separated)
+                        <input type="text" id="excludeText" value="Services, Positive, Critical">
+                    </label>
+                </div>
+
+                <button type="button" id="generateBtn">Generate Widget</button>
+            </form>
+        </aside>
+
+        <main class="output-area">
+            <div class="tabs">
+                <button class="tab-btn active" onclick="switchTab('preview')">Live Preview</button>
+                <button class="tab-btn" onclick="switchTab('code')">Get Code</button>
+            </div>
+
+            <div id="previewTab" class="tab-content active">
+                <div id="widgetPreviewContainer">
+                    <div class="placeholder-msg">Click "Generate Widget" to see the preview.</div>
+                </div>
+            </div>
+
+            <div id="codeTab" class="tab-content">
+                <div class="code-header">
+                    <span>Copy and paste this into your website:</span>
+                    <button onclick="copyCode()"><i class="fa-regular fa-copy"></i> Copy</button>
+                </div>
+                <textarea id="finalCode" readonly></textarea>
+            </div>
+        </main>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
